@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Español: Primera Parte — Práctica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #7f8c8d;
+        }
+        
+        .lesson-selector {
+            margin-bottom: 30px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .flashcard {
+            background: #ecf0f1;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+            cursor: pointer;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            transition: all 0.3s;
+        }
+        
+        .flashcard.flipped {
+            background: #3498db;
+            color: white;
+        }
+        
+        .flashcard-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-know {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-repeat {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .sentence-scramble {
+            margin-bottom: 20px;
+        }
+        
+        .words-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+            min-height: 50px;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 8px;
+        }
+        
+        .word-chip {
+            background: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            user-select: none;
+        }
+        
+        .word-chip.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .answer-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            min-height: 50px;
+            padding: 15px;
+            background: white;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .answer-chip {
+            background: #9b59b6;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .check-btn {
+            width: 100%;
+            padding: 15px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .check-btn:hover {
+            background: #229954;
+        }
+        
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .result.correct {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .result.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .multiple-choice {
+            margin-bottom: 20px;
+        }
+        
+        .question {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 15px;
+            background: #ecf0f1;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background: #d5dbdb;
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #27ae60;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #e74c3c;
+        }
+        
+        .input-gap {
+            margin-bottom: 20px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .input-field.correct {
+            border-color: #27ae60;
+            background: #d4edda;
+        }
+        
+        .input-field.incorrect {
+            border-color: #e74c3c;
+            background: #f8d7da;
+        }
+        
+        .hangman-game {
+            text-align: center;
+        }
+        
+        .hangman-word {
+            font-size: 32px;
+            letter-spacing: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        
+        .hangman-keyboard {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin: 20px 0;
+        }
+        
+        .key {
+            padding: 15px 5px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .key:hover {
+            background: #2980b9;
+        }
+        
+        .key.used {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .key.correct {
+            background: #27ae60;
+        }
+        
+        .key.incorrect {
+            background: #e74c3c;
+        }
+        
+        .hangman-info {
+            font-size: 18px;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+        
+        .cuatro-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .cuatro-cell {
+            aspect-ratio: 1;
+            background: #ecf0f1;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            text-align: center;
+            padding: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .cuatro-cell:hover {
+            background: #d5dbdb;
+        }
+        
+        .cuatro-cell.completed {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+        
+        .quien-game {
+            text-align: center;
+        }
+        
+        .quien-question {
+            font-size: 18px;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+        
+        .quien-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .quien-option {
+            padding: 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .quien-option:hover {
+            background: #2980b9;
+        }
+        
+        .quien-answer {
+            font-size: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #d4edda;
+            border-radius: 8px;
+            color: #155724;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .nav-btn {
+            flex: 1;
+            padding: 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .nav-btn:hover {
+            background: #2980b9;
+        }
+        
+        .nav-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Español: Primera Parte — Práctica</h1>
+            <p class="subtitle">Тренажёр по урокам 1–24. Выбери урок и тренируйся самостоятельно.</p>
+        </header>
+        
+        <div class="lesson-selector">
+            <select id="lessonSelect"></select>
+        </div>
+        
+        <div id="lessonContent"></div>
+    </div>
+    
+    <div class="navigation">
+        <button class="nav-btn" id="prevLesson">← Урок назад</button>
+        <button class="nav-btn" id="nextLesson">Урок вперёд →</button>
+    </div>
+    
+    <script>
+        const lessons = {
+            "1-2": {
+                vocab: [
+                    ["¡Buenos días!", "Доброе утро!"],
+                    ["¡Hola!", "Привет!"],
+                    ["¡Adiós!", "Пока!"],
+                    ["¡Hasta pronto!", "До скорого!"],
+                    ["Soy Manolo", "Я Маноло"],
+                    ["Soy Teresa", "Я Тереза"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["¡Hola!", "Soy", "Manolo"],
+                    ["¡Buenos", "días!"],
+                    ["¡Adiós!", "¡Hasta", "pronto!"]
+                ],
+                gaps_mc: [
+                    {q: "_____ días!", options: ["Buenos", "Buenas", "Hola"], correct: 0},
+                    {q: "¡_____!", options: ["Adiós", "Buenos", "Días"], correct: 0},
+                    {q: "Soy _____.", options: ["Manolo", "mesa", "libro"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "¡_____ días!", answer: "Buenos"},
+                    {q: "¡_____!", answer: "Hola"},
+                    {q: "Soy _____.", answer: "Manolo"}
+                ],
+                hangman: ["HOLA", "ADIOS", "DIAS", "PRONTO", "MANOLO", "TERESA"],
+                cuatro: [],
+                quien: []
+            },
+            "3": {
+                vocab: [
+                    ["¿Qué tal?", "Как дела?"],
+                    ["Bien, gracias.", "Хорошо, спасибо."],
+                    ["¿Y tú?", "А ты?"],
+                    ["También.", "Тоже."],
+                    ["mamá", "мама"],
+                    ["papá", "папа"],
+                    ["foto", "фото"],
+                    ["tomate", "помидор"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["¿Qué", "tal?"],
+                    ["Bien,", "gracias."],
+                    ["¿Y", "tú?"],
+                    ["También."]
+                ],
+                gaps_mc: [
+                    {q: "¿_____ tal?", options: ["Qué", "Cómo", "Quién"], correct: 0},
+                    {q: "Bien, _____.", options: ["gracias", "adiós", "hola"], correct: 0},
+                    {q: "¿Y _____?", options: ["tú", "yo", "él"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "¿_____ tal?", answer: "Qué"},
+                    {q: "Bien, _____.", answer: "gracias"},
+                    {q: "¿Y _____?", answer: "tú"}
+                ],
+                hangman: ["MAMA", "PAPA", "FOTO", "TOMATE", "BIEN", "TAMBIEN"],
+                cuatro: [],
+                quien: []
+            },
+            "4": {
+                vocab: [
+                    ["piloto", "пилот"],
+                    ["apetito", "аппетит"],
+                    ["luna", "луна"],
+                    ["fuente", "фонтан"],
+                    ["poeta", "поэт"],
+                    ["tomate", "помидор"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["El", "piloto"],
+                    ["La", "luna"],
+                    ["El", "poeta"],
+                    ["La", "fuente"]
+                ],
+                gaps_mc: [
+                    {q: "_____ piloto (м.р.)", options: ["el", "la", "los"], correct: 0},
+                    {q: "_____ luna (ж.р.)", options: ["la", "el", "las"], correct: 0},
+                    {q: "_____ poeta (м.р.)", options: ["el", "la", "un"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "_____ piloto", answer: "piloto"},
+                    {q: "_____ luna", answer: "luna"},
+                    {q: "_____ fuente", answer: "fuente"}
+                ],
+                hangman: ["PILOTO", "LUNA", "FUENTE", "POETA", "APETITO", "TOMATE"],
+                cuatro: [],
+                quien: []
+            },
+            "5": {
+                vocab: [
+                    ["¿Es Manolo?", "Это Маноло?"],
+                    ["Sí, es Manolo.", "Да, это Маноло."],
+                    ["No, no es Manolo.", "Нет, это не Маноло."],
+                    ["mesa", "стол"],
+                    ["oso", "медведь"],
+                    ["museo", "музей"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["¿Es", "Manolo?"],
+                    ["Sí,", "es", "Manolo."],
+                    ["No,", "no", "es", "Manolo."]
+                ],
+                gaps_mc: [
+                    {q: "¿_____ Manolo?", options: ["Es", "Soy", "Eres"], correct: 0},
+                    {q: "Sí, _____ Manolo.", options: ["es", "soy", "eres"], correct: 0},
+                    {q: "No, no _____ Manolo.", options: ["es", "soy", "eres"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "¿_____ Manolo?", answer: "Es"},
+                    {q: "Sí, _____ Manolo.", answer: "es"},
+                    {q: "el _____", answer: "oso"}
+                ],
+                hangman: ["MESA", "OSO", "MUSEO", "MANOLO", "QUIEN", "SI"],
+                cuatro: [],
+                quien: []
+            },
+            "6": {
+                vocab: [
+                    ["¿De dónde eres?", "Откуда ты?"],
+                    ["Soy de Madrid.", "Я из Мадрида."],
+                    ["pera", "груша"],
+                    ["perro", "собака"],
+                    ["rana", "лягушка"],
+                    ["ramo", "букет"],
+                    ["rosa", "роза"],
+                    ["loro", "попугай"],
+                    ["torre", "башня"],
+                    ["madre", "мать"],
+                    ["padre", "отец"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["¿De", "dónde", "eres?"],
+                    ["Soy", "de", "Madrid."],
+                    ["Soy", "de", "Toledo."]
+                ],
+                gaps_mc: [
+                    {q: "¿De dónde _____?", options: ["eres", "soy", "es"], correct: 0},
+                    {q: "Soy _____ Madrid.", options: ["de", "en", "a"], correct: 0},
+                    {q: "_____ rosa", options: ["la", "el", "los"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "¿De dónde _____?", answer: "eres"},
+                    {q: "Soy _____ Madrid.", answer: "de"},
+                    {q: "el _____", answer: "perro"}
+                ],
+                hangman: ["PERA", "PERRO", "RANA", "RAMO", "ROSA", "LORO", "TORRE", "MADRID"],
+                cuatro: [],
+                quien: []
+            },
+            "7": {
+                vocab: [
+                    ["lobo", "волк"],
+                    ["pavo", "индюк"],
+                    ["burro", "осёл"],
+                    ["bandera", "флаг"],
+                    ["libro", "книга"],
+                    ["balón", "мяч"],
+                    ["limón", "лимон"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["Un", "libro"],
+                    ["Una", "rosa"],
+                    ["Un", "museo"],
+                    ["Una", "torre"]
+                ],
+                gaps_mc: [
+                    {q: "_____ libro (м.р.)", options: ["un", "una", "unos"], correct: 0},
+                    {q: "_____ rosa (ж.р.)", options: ["una", "un", "unas"], correct: 0},
+                    {q: "_____ museo", options: ["un", "una", "el"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "_____ libro", answer: "un"},
+                    {q: "_____ rosa", answer: "una"},
+                    {q: "_____ bandera", answer: "una"}
+                ],
+                hangman: ["LOBO", "PAVO", "BURRO", "BANDERA", "LIBRO", "BALON", "LIMON"],
+                cuatro: [],
+                quien: []
+            },
+            "8": {
+                vocab: [
+                    ["Cuba", "Куба"],
+                    ["cine", "кино"],
+                    ["casa", "дом"],
+                    ["cebra", "зебра"],
+                    ["clase", "класс"],
+                    ["cocina", "кухня"],
+                    ["circo", "цирк"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["Los", "libros"],
+                    ["Las", "rosas"],
+                    ["Los", "limones"],
+                    ["Las", "torres"]
+                ],
+                gaps_mc: [
+                    {q: "libro → _____", options: ["libros", "libroes", "libres"], correct: 0},
+                    {q: "limón → _____", options: ["limones", "limons", "limo"], correct: 0},
+                    {q: "rosa → _____", options: ["rosas", "roses", "rosos"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "libro → _____", answer: "libros"},
+                    {q: "limón → _____", answer: "limones"},
+                    {q: "casa → _____", answer: "casas"}
+                ],
+                hangman: ["CUBA", "CINE", "CASA", "CEBRA", "CLASE", "COCINA", "CIRCO"],
+                cuatro: [],
+                quien: []
+            },
+            "9": {
+                vocab: [
+                    ["zorra", "лиса"],
+                    ["parque", "парк"],
+                    ["zapato", "ботинок"],
+                    ["pez", "рыба"],
+                    ["raqueta", "ракетка"],
+                    ["azucena", "лилия"],
+                    ["bonita", "красивая"],
+                    ["alta", "высокая"],
+                    ["fea", "некрасивая"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["Es", "una", "torre", "alta."],
+                    ["Son", "torres", "altas."],
+                    ["Es", "un", "ramo", "bonito."],
+                    ["Son", "ramos", "bonitos."]
+                ],
+                gaps_mc: [
+                    {q: "torre alta → torres _____", options: ["altas", "altos", "alta"], correct: 0},
+                    {q: "ramo bonito → ramos _____", options: ["bonitos", "bonitas", "bonito"], correct: 0},
+                    {q: "Es una torre _____.", options: ["alta", "alto", "altos"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "torre alta → torres _____", answer: "altas"},
+                    {q: "ramo bonito → ramos _____", answer: "bonitos"},
+                    {q: "Es un zapato _____.", answer: "bonito"}
+                ],
+                hangman: ["ZORRA", "PARQUE", "ZAPATO", "PEZ", "RAQUETA", "AZUCENA", "BONITA", "ALTA"],
+                cuatro: [],
+                quien: []
+            },
+            "10": {
+                vocab: [
+                    ["¿Quién es?", "Кто это?"],
+                    ["¿Cómo es?", "Какой он?"],
+                    ["alto", "высокий"],
+                    ["delgado", "худой"],
+                    ["inteligente", "умный"],
+                    ["gordo", "полный"],
+                    ["bajo", "низкий"],
+                    ["simpático", "симпатичный"]
+                ],
+                verbs: [
+                    {inf: "ser", pron: "yo", form: "soy", example: "Yo soy alto."},
+                    {inf: "ser", pron: "tú", form: "eres", example: "Tú eres simpático."},
+                    {inf: "ser", pron: "él", form: "es", example: "Él es inteligente."},
+                    {inf: "ser", pron: "ella", form: "es", example: "Ella es alta."}
+                ],
+                sentences: [
+                    ["¿Quién", "es?"],
+                    ["¿Cómo", "es?"],
+                    ["Él", "es", "alto."],
+                    ["Ella", "es", "simpática."]
+                ],
+                gaps_mc: [
+                    {q: "Yo _____ alto.", options: ["soy", "eres", "es"], correct: 0},
+                    {q: "Tú _____ simpático.", options: ["eres", "soy", "es"], correct: 0},
+                    {q: "Él _____ inteligente.", options: ["es", "soy", "eres"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "Yo _____.", answer: "soy"},
+                    {q: "Tú _____.", answer: "eres"},
+                    {q: "Él _____.", answer: "es"}
+                ],
+                hangman: ["ALTO", "DELGADO", "INTELIGENTE", "GORDO", "BAJO", "SIMPATICO"],
+                cuatro: [
+                    {prompt: "ser (yo)", answer: "soy"},
+                    {prompt: "ser (tú)", answer: "eres"},
+                    {prompt: "ser (él)", answer: "es"},
+                    {prompt: "ser (ella)", answer: "es"},
+                    {prompt: "ser (yo)", answer: "soy"},
+                    {prompt: "ser (tú)", answer: "eres"},
+                    {prompt: "ser (él)", answer: "es"},
+                    {prompt: "ser (ella)", answer: "es"},
+                    {prompt: "ser (yo)", answer: "soy"},
+                    {prompt: "ser (tú)", answer: "eres"},
+                    {prompt: "ser (él)", answer: "es"},
+                    {prompt: "ser (ella)", answer: "es"},
+                    {prompt: "ser (yo)", answer: "soy"},
+                    {prompt: "ser (tú)", answer: "eres"},
+                    {prompt: "ser (él)", answer: "es"},
+                    {prompt: "ser (ella)", answer: "es"}
+                ],
+                quien: [
+                    {desc: "alto y delgado", answer: "Él es alto y delgado."},
+                    {desc: "baja y simpática", answer: "Ella es baja y simpática."},
+                    {desc: "inteligente y gordo", answer: "Él es inteligente y gordo."},
+                    {desc: "alta y simpática", answer: "Ella es alta y simpática."},
+                    {desc: "bajo y delgado", answer: "Él es bajo y delgado."},
+                    {desc: "alta e inteligente", answer: "Ella es alta e inteligente."}
+                ]
+            },
+            "11-12": {
+                vocab: [
+                    ["¿Qué es?", "Что это?"],
+                    ["¿Quiénes son?", "Кто они?"],
+                    ["Estos son mis amigos.", "Это мои друзья."],
+                    ["reloj", "часы"],
+                    ["globo", "шар"],
+                    ["pájaro", "птица"],
+                    ["rojo", "красный"],
+                    ["verde", "зелёный"],
+                    ["azul", "синий"],
+                    ["amarillo", "жёлтый"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["¿Qué", "es?"],
+                    ["¿Quiénes", "son?"],
+                    ["Estos", "son", "mis", "amigos."],
+                    ["Es", "un", "globo", "rojo."]
+                ],
+                gaps_mc: [
+                    {q: "¿Qué _____?", options: ["es", "son", "eres"], correct: 0},
+                    {q: "¿Quiénes _____?", options: ["son", "es", "eres"], correct: 0},
+                    {q: "Un globo _____.", options: ["rojo", "roja", "rojos"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "¿Qué _____?", answer: "es"},
+                    {q: "¿Quiénes _____?", answer: "son"},
+                    {q: "el _____", answer: "reloj"}
+                ],
+                hangman: ["RELOJ", "GLOBO", "PAJARO", "ROJO", "VERDE", "AZUL", "AMARILLO"],
+                cuatro: [],
+                quien: []
+            },
+            "13": {
+                vocab: [
+                    ["madre", "мать"],
+                    ["padre", "отец"],
+                    ["abuelo", "дедушка"],
+                    ["abuela", "бабушка"],
+                    ["fuerte", "сильный"],
+                    ["bueno", "добрый"],
+                    ["serio", "серьёзный"],
+                    ["guapo", "красивый"]
+                ],
+                verbs: [
+                    {inf: "ser", pron: "nosotros", form: "somos", example: "Nosotros somos buenos."},
+                    {inf: "ser", pron: "vosotros", form: "sois", example: "Vosotros sois fuertes."},
+                    {inf: "ser", pron: "ellos", form: "son", example: "Ellos son serios."}
+                ],
+                sentences: [
+                    ["Mi", "madre"],
+                    ["Mi", "padre"],
+                    ["Mi", "abuelo"],
+                    ["Mi", "abuela"],
+                    ["Nosotros", "somos", "buenos."]
+                ],
+                gaps_mc: [
+                    {q: "Nosotros _____ buenos.", options: ["somos", "sois", "son"], correct: 0},
+                    {q: "Vosotros _____ fuertes.", options: ["sois", "somos", "son"], correct: 0},
+                    {q: "Ellos _____ serios.", options: ["son", "somos", "sois"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "Nosotros _____.", answer: "somos"},
+                    {q: "Vosotros _____.", answer: "sois"},
+                    {q: "Ellos _____.", answer: "son"}
+                ],
+                hangman: ["MADRE", "PADRE", "ABUELO", "ABUELA", "FUERTE", "BUENO", "SERIO", "GUAPO"],
+                cuatro: [
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"}
+                ],
+                quien: [
+                    {desc: "fuerte y bueno", answer: "Él es fuerte y bueno."},
+                    {desc: "guapa y seria", answer: "Ella es guapa y seria."},
+                    {desc: "fuerte y guapo", answer: "Él es fuerte y guapo."},
+                    {desc: "buena y seria", answer: "Ella es buena y seria."},
+                    {desc: "fuerte y serio", answer: "Él es fuerte y serio."},
+                    {desc: "guapa y buena", answer: "Ella es guapa y buena."}
+                ]
+            },
+            "14": {
+                vocab: [
+                    ["¿Cómo se llama?", "Как его/её зовут?"],
+                    ["Se llama...", "Его/её зовут..."],
+                    ["¿Cómo se llaman?", "Как их зовут?"],
+                    ["niño", "мальчик"],
+                    ["niña", "девочка"],
+                    ["chico", "парень"],
+                    ["chica", "девушка"],
+                    ["español", "испанский"],
+                    ["ruso", "русский"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["¿Cómo", "se", "llama?"],
+                    ["Se", "llama", "Juan."],
+                    ["¿Cómo", "se", "llaman?"],
+                    ["El", "niño"],
+                    ["La", "niña"]
+                ],
+                gaps_mc: [
+                    {q: "¿Cómo se _____?", options: ["llama", "llamas", "llaman"], correct: 0},
+                    {q: "Se _____ Juan.", options: ["llama", "llamas", "llaman"], correct: 0},
+                    {q: "¿Cómo se _____?", options: ["llaman", "llama", "llamas"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "¿Cómo se _____?", answer: "llama"},
+                    {q: "Se _____ Juan.", answer: "llama"},
+                    {q: "el _____", answer: "niño"}
+                ],
+                hangman: ["NINO", "NINA", "CHICO", "CHICA", "ESPANOL", "RUSO", "LLAMA"],
+                cuatro: [],
+                quien: []
+            },
+            "15": {
+                vocab: [
+                    ["¿De quién es...?", "Чей это...?"],
+                    ["Es de...", "Это (принадлежит)..."],
+                    ["familia", "семья"],
+                    ["hijo", "сын"],
+                    ["hija", "дочь"],
+                    ["hermano", "брат"],
+                    ["hermana", "сестра"],
+                    ["padres", "родители"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["¿De", "quién", "es?"],
+                    ["Es", "de", "María."],
+                    ["Mi", "familia"],
+                    ["Mi", "hijo"],
+                    ["Mi", "hija"]
+                ],
+                gaps_mc: [
+                    {q: "¿De quién _____?", options: ["es", "son", "eres"], correct: 0},
+                    {q: "Es _____ María.", options: ["de", "del", "la"], correct: 0},
+                    {q: "Mi _____.", options: ["familia", "familias", "famili"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "¿De quién _____?", answer: "es"},
+                    {q: "Es _____ María.", answer: "de"},
+                    {q: "mi _____", answer: "hijo"}
+                ],
+                hangman: ["FAMILIA", "HIJO", "HIJA", "HERMANO", "HERMANA", "PADRES"],
+                cuatro: [],
+                quien: []
+            },
+            "16": {
+                vocab: [
+                    ["uno", "один"],
+                    ["dos", "два"],
+                    ["tres", "три"],
+                    ["cuatro", "четыре"],
+                    ["cinco", "пять"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["Uno,", "dos,", "tres."],
+                    ["Cuatro,", "cinco."],
+                    ["Los", "libros"],
+                    ["Las", "rosas"]
+                ],
+                gaps_mc: [
+                    {q: "1 = _____", options: ["uno", "un", "una"], correct: 0},
+                    {q: "2 = _____", options: ["dos", "dos", "dose"], correct: 0},
+                    {q: "5 = _____", options: ["cinco", "cinca", "cin"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "1 = _____", answer: "uno"},
+                    {q: "2 = _____", answer: "dos"},
+                    {q: "3 = _____", answer: "tres"}
+                ],
+                hangman: ["UNO", "DOS", "TRES", "CUATRO", "CINCO"],
+                cuatro: [],
+                quien: []
+            },
+            "17": {
+                vocab: [
+                    ["Yo", "я"],
+                    ["Tú", "ты"],
+                    ["Él", "он"],
+                    ["Ella", "она"],
+                    ["doctor", "врач"],
+                    ["alegre", "весёлый"],
+                    ["serio", "серьёзный"]
+                ],
+                verbs: [
+                    {inf: "ser", pron: "yo", form: "soy", example: "Yo soy doctor."},
+                    {inf: "ser", pron: "tú", form: "eres", example: "Tú eres alegre."},
+                    {inf: "ser", pron: "él", form: "es", example: "Él es serio."},
+                    {inf: "ser", pron: "ella", form: "es", example: "Ella es doctora."}
+                ],
+                sentences: [
+                    ["Yo", "soy", "doctor."],
+                    ["Tú", "eres", "alegre."],
+                    ["Él", "es", "serio."],
+                    ["Ella", "es", "doctora."]
+                ],
+                gaps_mc: [
+                    {q: "Yo _____ doctor.", options: ["soy", "eres", "es"], correct: 0},
+                    {q: "Tú _____ alegre.", options: ["eres", "soy", "es"], correct: 0},
+                    {q: "Él _____ serio.", options: ["es", "soy", "eres"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "Yo _____.", answer: "soy"},
+                    {q: "Tú _____.", answer: "eres"},
+                    {q: "Él _____.", answer: "es"}
+                ],
+                hangman: ["YO", "TU", "EL", "ELLA", "DOCTOR", "ALEGRE", "SERIO"],
+                cuatro: [
+                    {prompt: "ser (yo)", answer: "soy"},
+                    {prompt: "ser (tú)", answer: "eres"},
+                    {prompt: "ser (él)", answer: "es"},
+                    {prompt: "ser (ella)", answer: "es"},
+                    {prompt: "ser (yo)", answer: "soy"},
+                    {prompt: "ser (tú)", answer: "eres"},
+                    {prompt: "ser (él)", answer: "es"},
+                    {prompt: "ser (ella)", answer: "es"},
+                    {prompt: "ser (yo)", answer: "soy"},
+                    {prompt: "ser (tú)", answer: "eres"},
+                    {prompt: "ser (él)", answer: "es"},
+                    {prompt: "ser (ella)", answer: "es"},
+                    {prompt: "ser (yo)", answer: "soy"},
+                    {prompt: "ser (tú)", answer: "eres"},
+                    {prompt: "ser (él)", answer: "es"},
+                    {prompt: "ser (ella)", answer: "es"}
+                ],
+                quien: [
+                    {desc: "doctor y alegre", answer: "Él es doctor y alegre."},
+                    {desc: "doctora y seria", answer: "Ella es doctora y seria."},
+                    {desc: "alegre y serio", answer: "Él es alegre y serio."},
+                    {desc: "doctora y alegre", answer: "Ella es doctora y alegre."},
+                    {desc: "doctor y serio", answer: "Él es doctor y serio."},
+                    {desc: "alegre y doctora", answer: "Ella es alegre y doctora."}
+                ]
+            },
+            "18": {
+                vocab: [
+                    ["Nosotros/as", "мы"],
+                    ["Vosotros/as", "вы"],
+                    ["Ellos/as", "они"],
+                    ["amigos", "друзья"],
+                    ["alumnos", "ученики"]
+                ],
+                verbs: [
+                    {inf: "ser", pron: "nosotros", form: "somos", example: "Nosotros somos amigos."},
+                    {inf: "ser", pron: "vosotros", form: "sois", example: "Vosotros sois alumnos."},
+                    {inf: "ser", pron: "ellos", form: "son", example: "Ellos son amigos."}
+                ],
+                sentences: [
+                    ["Nosotros", "somos", "amigos."],
+                    ["Vosotros", "sois", "alumnos."],
+                    ["Ellos", "son", "amigos."]
+                ],
+                gaps_mc: [
+                    {q: "Nosotros _____ amigos.", options: ["somos", "sois", "son"], correct: 0},
+                    {q: "Vosotros _____ alumnos.", options: ["sois", "somos", "son"], correct: 0},
+                    {q: "Ellos _____ amigos.", options: ["son", "somos", "sois"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "Nosotros _____.", answer: "somos"},
+                    {q: "Vosotros _____.", answer: "sois"},
+                    {q: "Ellos _____.", answer: "son"}
+                ],
+                hangman: ["NOSOTROS", "VOSOTROS", "ELLOS", "AMIGOS", "ALUMNOS"],
+                cuatro: [
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"},
+                    {prompt: "ser (vosotros)", answer: "sois"},
+                    {prompt: "ser (ellos)", answer: "son"},
+                    {prompt: "ser (nosotros)", answer: "somos"}
+                ],
+                quien: [
+                    {desc: "amigos y buenos", answer: "Ellos son amigos y buenos."},
+                    {desc: "alumnos y serios", answer: "Ellos son alumnos y serios."},
+                    {desc: "amigas y alegres", answer: "Ellas son amigas y alegres."},
+                    {desc: "alumnas y buenas", answer: "Ellas son alumnas y buenas."},
+                    {desc: "amigos y serios", answer: "Ellos son amigos y serios."},
+                    {desc: "alumnos y alegres", answer: "Ellos son alumnos y alegres."}
+                ]
+            },
+            "19": {
+                vocab: [
+                    ["salón", "гостиная"],
+                    ["dormitorio", "спальня"],
+                    ["sofá", "диван"],
+                    ["sillón", "кресло"],
+                    ["mesa", "стол"],
+                    ["silla", "стул"],
+                    ["cama", "кровать"],
+                    ["armario", "шкаф"],
+                    ["espejo", "зеркало"],
+                    ["lámpara", "лампа"],
+                    ["televisor", "телевизор"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["En", "el", "salón", "hay", "un", "sofá."],
+                    ["En", "el", "dormitorio", "hay", "una", "cama."],
+                    ["Hay", "una", "mesa."],
+                    ["Hay", "un", "espejo."]
+                ],
+                gaps_mc: [
+                    {q: "En el salón _____ un sofá.", options: ["hay", "es", "son"], correct: 0},
+                    {q: "En el dormitorio _____ una cama.", options: ["hay", "es", "son"], correct: 0},
+                    {q: "_____ una mesa.", options: ["Hay", "Es", "Son"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "En el salón _____ un sofá.", answer: "hay"},
+                    {q: "En el dormitorio _____ una cama.", answer: "hay"},
+                    {q: "el _____", answer: "salón"}
+                ],
+                hangman: ["SALON", "DORMITORIO", "SOFA", "SILLON", "MESA", "SILLA", "CAMA", "ARMARIO", "ESPEJO", "LAMPARA"],
+                cuatro: [],
+                quien: []
+            },
+            "20": {
+                vocab: [
+                    ["¿Cuántos/as?", "Сколько?"],
+                    ["habitación", "комната"],
+                    ["nuevo", "новый"],
+                    ["ventana", "окно"],
+                    ["puerta", "дверь"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["¿Cuántas", "sillas", "hay?"],
+                    ["Los", "libros"],
+                    ["Las", "rosas"],
+                    ["Hay", "dos", "ventanas."]
+                ],
+                gaps_mc: [
+                    {q: "¿_____ sillas hay?", options: ["Cuántas", "Cuántos", "Cómo"], correct: 0},
+                    {q: "_____ libros", options: ["Los", "Las", "Un"], correct: 0},
+                    {q: "_____ rosas", options: ["Las", "Los", "Un"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "¿_____ sillas hay?", answer: "Cuántas"},
+                    {q: "_____ libros", answer: "Los"},
+                    {q: "la _____", answer: "ventana"}
+                ],
+                hangman: ["HABITACION", "NUEVO", "VENTANA", "PUERTA", "CUANTOS"],
+                cuatro: [],
+                quien: []
+            },
+            "21": {
+                vocab: [
+                    ["trabajar", "работать"],
+                    ["maestro/a", "учитель/ница"],
+                    ["médico", "врач"],
+                    ["colegio", "школа"],
+                    ["hospital", "больница"],
+                    ["oficina", "офис"],
+                    ["fábrica", "фабрика"],
+                    ["hotel", "отель"],
+                    ["empleado", "служащий"],
+                    ["obrero", "рабочий"],
+                    ["ingeniero", "инженер"]
+                ],
+                verbs: [
+                    {inf: "trabajar", pron: "yo", form: "trabajo", example: "Yo trabajo en una oficina."},
+                    {inf: "trabajar", pron: "tú", form: "trabajas", example: "Tú trabajas en un hospital."},
+                    {inf: "trabajar", pron: "él", form: "trabaja", example: "Él trabaja en un colegio."},
+                    {inf: "trabajar", pron: "ellos", form: "trabajan", example: "Ellos trabajan en una fábrica."}
+                ],
+                sentences: [
+                    ["Yo", "trabajo", "en", "una", "oficina."],
+                    ["Tú", "trabajas", "en", "un", "hospital."],
+                    ["Él", "trabaja", "en", "un", "colegio."],
+                    ["¿En", "qué", "trabajas?"]
+                ],
+                gaps_mc: [
+                    {q: "Yo _____ en una oficina.", options: ["trabajo", "trabajas", "trabaja"], correct: 0},
+                    {q: "Tú _____ en un hospital.", options: ["trabajas", "trabajo", "trabaja"], correct: 0},
+                    {q: "Él _____ en un colegio.", options: ["trabaja", "trabajo", "trabajas"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "Yo _____.", answer: "trabajo"},
+                    {q: "Tú _____.", answer: "trabajas"},
+                    {q: "Él _____.", answer: "trabaja"}
+                ],
+                hangman: ["TRABAJAR", "MAESTRO", "MEDICO", "COLEGIO", "HOSPITAL", "OFICINA", "FABRICA", "HOTEL", "EMPLEADO", "OBRERO"],
+                cuatro: [
+                    {prompt: "trabajar (yo)", answer: "trabajo"},
+                    {prompt: "trabajar (tú)", answer: "trabajas"},
+                    {prompt: "trabajar (él)", answer: "trabaja"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (yo)", answer: "trabajo"},
+                    {prompt: "trabajar (tú)", answer: "trabajas"},
+                    {prompt: "trabajar (él)", answer: "trabaja"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (yo)", answer: "trabajo"},
+                    {prompt: "trabajar (tú)", answer: "trabajas"},
+                    {prompt: "trabajar (эл)", answer: "trabaja"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (yo)", answer: "trabajo"},
+                    {prompt: "trabajar (tú)", answer: "trabajas"},
+                    {prompt: "trabajar (él)", answer: "trabaja"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"}
+                ],
+                quien: [
+                    {desc: "médico en un hospital", answer: "Él es médico y trabaja en un hospital."},
+                    {desc: "maestra en un colegio", answer: "Ella es maestra y trabaja en un colegio."},
+                    {desc: "ingeniero en una oficina", answer: "Él es ingeniero y trabaja en una oficina."},
+                    {desc: "empleada en un hotel", answer: "Ella es empleada y trabaja en un hotel."},
+                    {desc: "obrero en una fábrica", answer: "Él es obrero y trabaja en una fábrica."},
+                    {desc: "médica en un hospital", answer: "Ella es médica y trabaja en un hospital."}
+                ]
+            },
+            "22": {
+                vocab: [
+                    ["oficina de Correos", "почтовое отделение"],
+                    ["¿En qué trabajan tus padres?", "Кем работают твои родители?"]
+                ],
+                verbs: [
+                    {inf: "trabajar", pron: "ellos", form: "trabajan", example: "Ellos trabajan en una oficina de Correos."},
+                    {inf: "trabajar", pron: "ellas", form: "trabajan", example: "Ellas trabajan en un hospital."}
+                ],
+                sentences: [
+                    ["¿En", "qué", "trabajan", "tus", "padres?"],
+                    ["Ellos", "trabajan", "en", "una", "oficina."],
+                    ["Ellas", "trabajan", "en", "un", "hospital."]
+                ],
+                gaps_mc: [
+                    {q: "Ellos _____ en una oficina.", options: ["trabajan", "trabajo", "trabajas"], correct: 0},
+                    {q: "Ellas _____ en un hospital.", options: ["trabajan", "trabajo", "trabajas"], correct: 0},
+                    {q: "¿En qué _____?", options: ["trabajan", "trabajo", "trabajas"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "Ellos _____.", answer: "trabajan"},
+                    {q: "Ellas _____.", answer: "trabajan"},
+                    {q: "oficina de _____", answer: "Correos"}
+                ],
+                hangman: ["CORREOS", "TRABAJAN", "PADRES"],
+                cuatro: [
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (ellas)", answer: "trabajan"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (ellas)", answer: "trabajan"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (ellas)", answer: "trabajan"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (ellas)", answer: "trabajan"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (ellas)", answer: "trabajan"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (ellas)", answer: "trabajan"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (ellas)", answer: "trabajan"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "trabajar (ellas)", answer: "trabajan"}
+                ],
+                quien: [
+                    {desc: "padres en oficina de Correos", answer: "Mis padres trabajan en una oficina de Correos."},
+                    {desc: "padres en hospital", answer: "Mis padres trabajan en un hospital."},
+                    {desc: "padres en colegio", answer: "Mis padres trabajan en un colegio."},
+                    {desc: "padres en fábrica", answer: "Mis padres trabajan en una fábrica."},
+                    {desc: "padres en hotel", answer: "Mis padres trabajan en un hotel."},
+                    {desc: "padres en oficina", answer: "Mis padres trabajan en una oficina."}
+                ]
+            },
+            "23": {
+                vocab: [
+                    ["mirar la tele", "смотреть телевизор"],
+                    ["escuchar música", "слушать музыку"],
+                    ["dibujar", "рисовать"],
+                    ["descansar", "отдыхать"],
+                    ["trabajar", "работать"]
+                ],
+                verbs: [
+                    {inf: "trabajar", pron: "yo", form: "trabajo", example: "Yo trabajo."},
+                    {inf: "trabajar", pron: "tú", form: "trabajas", example: "Tú trabajas."},
+                    {inf: "trabajar", pron: "él", form: "trabaja", example: "Él trabaja."},
+                    {inf: "trabajar", pron: "ellos", form: "trabajan", example: "Ellos trabajan."},
+                    {inf: "dibujar", pron: "yo", form: "dibujo", example: "Yo dibujo."},
+                    {inf: "dibujar", pron: "tú", form: "dibujas", example: "Tú dibujas."},
+                    {inf: "mirar", pron: "yo", form: "miro", example: "Yo miro la tele."},
+                    {inf: "mirar", pron: "tú", form: "miras", example: "Tú miras la tele."},
+                    {inf: "descansar", pron: "yo", form: "descanso", example: "Yo descanso."},
+                    {inf: "descansar", pron: "tú", form: "descansas", example: "Tú descansas."},
+                    {inf: "escuchar", pron: "yo", form: "escucho", example: "Yo escucho música."},
+                    {inf: "escuchar", pron: "tú", form: "escuchas", example: "Tú escuchas música."}
+                ],
+                sentences: [
+                    ["Yo", "trabajo."],
+                    ["Tú", "trabajas."],
+                    ["Él", "trabaja."],
+                    ["Yo", "dibujo."],
+                    ["Yo", "miro", "la", "tele."],
+                    ["Yo", "escucho", "música."],
+                    ["Yo", "descanso."]
+                ],
+                gaps_mc: [
+                    {q: "Yo _____.", options: ["trabajo", "trabajas", "trabaja"], correct: 0},
+                    {q: "Tú _____.", options: ["trabajas", "trabajo", "trabaja"], correct: 0},
+                    {q: "Yo _____ la tele.", options: ["miro", "miras", "mira"], correct: 0},
+                    {q: "Yo _____ música.", options: ["escucho", "escuchas", "escucha"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "Yo _____ (trabajar)", answer: "trabajo"},
+                    {q: "Tú _____ (trabajar)", answer: "trabajas"},
+                    {q: "Yo _____ (dibujar)", answer: "dibujo"},
+                    {q: "Yo _____ (mirar)", answer: "miro"}
+                ],
+                hangman: ["TRABAJAR", "DIBUJAR", "DESCANSAR", "ESCUCHAR", "MIRAR", "MUSICA", "TELE"],
+                cuatro: [
+                    {prompt: "trabajar (yo)", answer: "trabajo"},
+                    {prompt: "trabajar (tú)", answer: "trabajas"},
+                    {prompt: "dibujar (yo)", answer: "dibujo"},
+                    {prompt: "dibujar (tú)", answer: "dibujas"},
+                    {prompt: "mirar (yo)", answer: "miro"},
+                    {prompt: "mirar (tú)", answer: "miras"},
+                    {prompt: "descansar (yo)", answer: "descanso"},
+                    {prompt: "descansar (tú)", answer: "descansas"},
+                    {prompt: "escuchar (yo)", answer: "escucho"},
+                    {prompt: "escuchar (tú)", answer: "escuchas"},
+                    {prompt: "trabajar (él)", answer: "trabaja"},
+                    {prompt: "trabajar (ellos)", answer: "trabajan"},
+                    {prompt: "dibujar (él)", answer: "dibuja"},
+                    {prompt: "mirar (él)", answer: "mira"},
+                    {prompt: "descansar (él)", answer: "descansa"},
+                    {prompt: "escuchar (él)", answer: "escucha"}
+                ],
+                quien: []
+            },
+            "24": {
+                vocab: [
+                    ["joven", "молодой"],
+                    ["viejo", "старый"],
+                    ["abuelos", "бабушка и дедушка"],
+                    ["cómodo", "удобный"]
+                ],
+                verbs: [],
+                sentences: [
+                    ["Es", "joven."],
+                    ["Es", "viejo."],
+                    ["Los", "abuelos"],
+                    ["Es", "cómodo."]
+                ],
+                gaps_mc: [
+                    {q: "Es _____.", options: ["joven", "vieja", "jóvenes"], correct: 0},
+                    {q: "Es _____.", options: ["viejo", "vieja", "viejos"], correct: 0},
+                    {q: "Es _____.", options: ["cómodo", "cómoda", "cómodos"], correct: 0}
+                ],
+                gaps_input: [
+                    {q: "Es _____ (joven)", answer: "joven"},
+                    {q: "Es _____ (viejo)", answer: "viejo"},
+                    {q: "Es _____ (cómodo)", answer: "cómodo"}
+                ],
+                hangman: ["JOVEN", "VIEJO", "ABUELOS", "COMODO"],
+                cuatro: [],
+                quien: []
+            }
+        };
+
+        const lessonNames = {
+            "1-2": "Lección 1-2: Приветствие и знакомство",
+            "3": "Lección 3: Как дела?",
+            "4": "Lección 4: Род существительных",
+            "5": "Lección 5: Представление и вопрос 'Кто это?'",
+            "6": "Lección 6: Откуда ты?",
+            "7": "Lección 7: Неопределенный артикль",
+            "8": "Lección 8: Множественное число",
+            "9": "Lección 9: Описание предметов",
+            "10": "Lección 10: Характер и внешность",
+            "11-12": "Lección 11-12: Вопросы о предметах и людях",
+            "13": "Lección 13: Семья и притяжательные местоимения",
+            "14": "Lección 14: Имена и национальности",
+            "15": "Lección 15: Принадлежность и Семья",
+            "16": "Lección 16: Числительные",
+            "17": "Lección 17: Личные местоимения (Ед.ч.)",
+            "18": "Lección 18: Личные местоимения (Мн.ч.)",
+            "19": "Lección 19: Дом и предметы интерьера",
+            "20": "Lección 20: Количество и комнаты",
+            "21": "Lección 21: Профессии и работа",
+            "22": "Lección 22: Профессии (продолжение)",
+            "23": "Lección 23: Досуг и действия",
+            "24": "Lección 24: Возраст и внешность"
+        };
+
+        let currentLesson = "1-2";
+        const lessonKeys = Object.keys(lessonNames);
+
+        function initLessonSelector() {
+            const select = document.getElementById('lessonSelect');
+            lessonKeys.forEach(key => {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = lessonNames[key];
+                select.appendChild(option);
+            });
+            select.value = currentLesson;
+            select.addEventListener('change', (e) => {
+                currentLesson = e.target.value;
+                renderLesson();
+            });
+        }
+
+        function renderLesson() {
+            const content = document.getElementById('lessonContent');
+            content.innerHTML = '';
+            const lesson = lessons[currentLesson];
+
+            if (lesson.vocab.length > 0) {
+                content.appendChild(createFlashcardsSection(lesson.vocab));
+            }
+            if (lesson.verbs.length > 0) {
+                content.appendChild(createVerbsSection(lesson.verbs));
+            }
+            if (lesson.sentences.length > 0) {
+                content.appendChild(createScrambleSection(lesson.sentences));
+            }
+            if (lesson.gaps_mc.length > 0) {
+                content.appendChild(createMultipleChoiceSection(lesson.gaps_mc));
+            }
+            if (lesson.gaps_input.length > 0) {
+                content.appendChild(createInputGapSection(lesson.gaps_input));
+            }
+            if (lesson.hangman.length > 0) {
+                content.appendChild(createHangmanSection(lesson.hangman));
+            }
+            if (lesson.cuatro.length > 0) {
+                content.appendChild(createCuatroSection(lesson.cuatro));
+            }
+            if (lesson.quien.length > 0) {
+                content.appendChild(createQuienSection(lesson.quien));
+            }
+
+            updateNavigationButtons();
+        }
+
+        function createFlashcardsSection(vocab) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            section.innerHTML = '<h2 class="section-title">Карточки: Лексика</h2>';
+
+            vocab.forEach((pair, index) => {
+                const cardContainer = document.createElement('div');
+                cardContainer.style.marginBottom = '20px';
+
+                const card = document.createElement('div');
+                card.className = 'flashcard';
+                card.textContent = pair[0];
+                card.dataset.flipped = 'false';
+                card.dataset.front = pair[0];
+                card.dataset.back = pair[1];
+
+                card.addEventListener('click', () => {
+                    const flipped = card.dataset.flipped === 'true';
+                    if (flipped) {
+                        card.textContent = card.dataset.front;
+                        card.classList.remove('flipped');
+                        card.dataset.flipped = 'false';
+                    } else {
+                        card.textContent = card.dataset.back;
+                        card.classList.add('flipped');
+                        card.dataset.flipped = 'true';
+                    }
+                });
+
+                const buttons = document.createElement('div');
+                buttons.className = 'flashcard-buttons';
+                buttons.innerHTML = `
+                    <button class="btn btn-know">✓ Знаю</button>
+                    <button class="btn btn-repeat">↻ Повторить</button>
+                `;
+
+                cardContainer.appendChild(card);
+                cardContainer.appendChild(buttons);
+                section.appendChild(cardContainer);
+            });
+
+            return section;
+        }
+
+        function createVerbsSection(verbs) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            section.innerHTML = '<h2 class="section-title">Карточки: Глаголы</h2>';
+
+            verbs.forEach((verb, index) => {
+                const cardContainer = document.createElement('div');
+                cardContainer.style.marginBottom = '20px';
+
+                const card = document.createElement('div');
+                card.className = 'flashcard';
+                card.textContent = `${verb.inf} (${verb.pron})`;
+                card.dataset.flipped = 'false';
+                card.dataset.front = `${verb.inf} (${verb.pron})`;
+                card.dataset.back = `${verb.form}<br><small>${verb.example}</small>`;
+
+                card.addEventListener('click', () => {
+                    const flipped = card.dataset.flipped === 'true';
+                    if (flipped) {
+                        card.innerHTML = card.dataset.front;
+                        card.classList.remove('flipped');
+                        card.dataset.flipped = 'false';
+                    } else {
+                        card.innerHTML = card.dataset.back;
+                        card.classList.add('flipped');
+                        card.dataset.flipped = 'true';
+                    }
+                });
+
+                const buttons = document.createElement('div');
+                buttons.className = 'flashcard-buttons';
+                buttons.innerHTML = `
+                    <button class="btn btn-know">✓ Знаю</button>
+                    <button class="btn btn-repeat">↻ Повторить</button>
+                `;
+
+                cardContainer.appendChild(card);
+                cardContainer.appendChild(buttons);
+                section.appendChild(cardContainer);
+            });
+
+            return section;
+        }
+
+        function createScrambleSection(sentences) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            section.innerHTML = '<h2 class="section-title">Составь предложение</h2>';
+
+            sentences.forEach((words, index) => {
+                const scramble = document.createElement('div');
+                scramble.className = 'sentence-scramble';
+
+                const shuffled = [...words].sort(() => Math.random() - 0.5);
+                const correctAnswer = words.join(' ');
+
+                const wordsContainer = document.createElement('div');
+                wordsContainer.className = 'words-container';
+                shuffled.forEach((word, wordIndex) => {
+                    const chip = document.createElement('div');
+                    chip.className = 'word-chip';
+                    chip.textContent = word;
+                    chip.dataset.word = word;
+                    chip.dataset.used = 'false';
+
+                    chip.addEventListener('click', () => {
+                        if (chip.dataset.used === 'true') return;
+                        chip.dataset.used = 'true';
+                        chip.classList.add('used');
+
+                        const answerChip = document.createElement('div');
+                        answerChip.className = 'answer-chip';
+                        answerChip.textContent = word;
+                        answerChip.dataset.originalChip = wordIndex;
+                        answerChip.addEventListener('click', () => {
+                            answerChip.remove();
+                            chip.dataset.used = 'false';
+                            chip.classList.remove('used');
+                        });
+
+                        answerArea.appendChild(answerChip);
+                    });
+
+                    wordsContainer.appendChild(chip);
+                });
+
+                const answerArea = document.createElement('div');
+                answerArea.className = 'answer-area';
+
+                const checkBtn = document.createElement('button');
+                checkBtn.className = 'check-btn';
+                checkBtn.textContent = 'Проверить';
+                checkBtn.addEventListener('click', () => {
+                    const userAnswer = Array.from(answerArea.children)
+                        .map(chip => chip.textContent)
+                        .join(' ');
+                    
+                    const result = document.createElement('div');
+                    result.className = 'result';
+                    
+                    if (userAnswer === correctAnswer) {
+                        result.className += ' correct';
+                        result.textContent = '✓ Правильно!';
+                    } else {
+                        result.className += ' incorrect';
+                        result.textContent = `✗ Неправильно. Правильный ответ: ${correctAnswer}`;
+                    }
+
+                    const existingResult = scramble.querySelector('.result');
+                    if (existingResult) existingResult.remove();
+                    scramble.appendChild(result);
+                });
+
+                scramble.appendChild(wordsContainer);
+                scramble.appendChild(answerArea);
+                scramble.appendChild(checkBtn);
+                section.appendChild(scramble);
+            });
+
+            return section;
+        }
+
+        function createMultipleChoiceSection(questions) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            section.innerHTML = '<h2 class="section-title">Заполни пропуск (выбор)</h2>';
+
+            questions.forEach((q, index) => {
+                const mc = document.createElement('div');
+                mc.className = 'multiple-choice';
+
+                const question = document.createElement('div');
+                question.className = 'question';
+                question.textContent = q.q;
+
+                const options = document.createElement('div');
+                options.className = 'options';
+
+                q.options.forEach((option, optIndex) => {
+                    const opt = document.createElement('div');
+                    opt.className = 'option';
+                    opt.textContent = option;
+                    opt.addEventListener('click', () => {
+                        if (optIndex === q.correct) {
+                            opt.classList.add('correct');
+                        } else {
+                            opt.classList.add('incorrect');
+                            options.children[q.correct].classList.add('correct');
+                        }
+                        Array.from(options.children).forEach(o => {
+                            o.style.pointerEvents = 'none';
+                        });
+                    });
+                    options.appendChild(opt);
+                });
+
+                mc.appendChild(question);
+                mc.appendChild(options);
+                section.appendChild(mc);
+            });
+
+            return section;
+        }
+
+        function createInputGapSection(questions) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            section.innerHTML = '<h2 class="section-title">Заполни пропуск (ввод)</h2>';
+
+            questions.forEach((q, index) => {
+                const gap = document.createElement('div');
+                gap.className = 'input-gap';
+
+                const question = document.createElement('div');
+                question.className = 'question';
+                question.textContent = q.q;
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'input-field';
+                input.placeholder = 'Введите ответ...';
+
+                const checkBtn = document.createElement('button');
+                checkBtn.className = 'check-btn';
+                checkBtn.textContent = 'Проверить';
+
+                checkBtn.addEventListener('click', () => {
+                    const userAnswer = input.value.trim();
+                    const correctAnswer = q.answer;
+                    
+                    const result = document.createElement('div');
+                    result.className = 'result';
+
+                    if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+                        result.className += ' correct';
+                        result.textContent = '✓ Правильно!';
+                        input.classList.add('correct');
+                    } else {
+                        const normalizedUser = userAnswer.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                        const normalizedCorrect = correctAnswer.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                        
+                        if (normalizedUser === normalizedCorrect) {
+                            result.className += ' incorrect';
+                            result.textContent = '⚠ Почти! Проверь ударение/диакритику';
+                            input.classList.add('incorrect');
+                        } else {
+                            result.className += ' incorrect';
+                            result.textContent = `✗ Неправильно. Правильный ответ: ${correctAnswer}`;
+                            input.classList.add('incorrect');
+                        }
+                    }
+
+                    const existingResult = gap.querySelector('.result');
+                    if (existingResult) existingResult.remove();
+                    gap.appendChild(result);
+                });
+
+                gap.appendChild(question);
+                gap.appendChild(input);
+                gap.appendChild(checkBtn);
+                section.appendChild(gap);
+            });
+
+            return section;
+        }
+
+        function createHangmanSection(words) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            section.innerHTML = '<h2 class="section-title">Угадай слово</h2>';
+
+            const word = words[Math.floor(Math.random() * words.length)];
+            const letters = word.split('');
+            const guessed = new Set();
+            let attempts = 6;
+
+            const game = document.createElement('div');
+            game.className = 'hangman-game';
+
+            const wordDisplay = document.createElement('div');
+            wordDisplay.className = 'hangman-word';
+            wordDisplay.textContent = letters.map(l => l === ' ' ? ' ' : '_').join(' ');
+
+            const info = document.createElement('div');
+            info.className = 'hangman-info';
+            info.textContent = `Осталось попыток: ${attempts}`;
+
+            const keyboard = document.createElement('div');
+            keyboard.className = 'hangman-keyboard';
+            const alphabet = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+            
+            alphabet.split('').forEach(letter => {
+                const key = document.createElement('button');
+                key.className = 'key';
+                key.textContent = letter;
+                key.addEventListener('click', () => {
+                    if (key.classList.contains('used')) return;
+                    key.classList.add('used');
+
+                    if (letters.includes(letter)) {
+                        key.classList.add('correct');
+                        guessed.add(letter);
+                        wordDisplay.textContent = letters.map(l => {
+                            if (l === ' ') return ' ';
+                            return guessed.has(l) ? l : '_';
+                        }).join(' ');
+
+                        if (letters.every(l => l === ' ' || guessed.has(l))) {
+                            info.textContent = `✓ Угадано! Слово: ${word}`;
+                            Array.from(keyboard.children).forEach(k => k.style.pointerEvents = 'none');
+                        }
+                    } else {
+                        key.classList.add('incorrect');
+                        attempts--;
+                        info.textContent = `Осталось попыток: ${attempts}`;
+                        if (attempts === 0) {
+                            info.textContent = `✗ Не угадано. Слово было: ${word}`;
+                            Array.from(keyboard.children).forEach(k => k.style.pointerEvents = 'none');
+                        }
+                    }
+                });
+                keyboard.appendChild(key);
+            });
+
+            game.appendChild(wordDisplay);
+            game.appendChild(info);
+            game.appendChild(keyboard);
+            section.appendChild(game);
+
+            return section;
+        }
+
+        function createCuatroSection(cells) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            section.innerHTML = '<h2 class="section-title">Encuentro Cuatro</h2>';
+
+            const shuffled = [...cells].sort(() => Math.random() - 0.5).slice(0, 16);
+            const completed = new Array(16).fill(false);
+
+            const grid = document.createElement('div');
+            grid.className = 'cuatro-grid';
+
+            shuffled.forEach((cell, index) => {
+                const cellDiv = document.createElement('div');
+                cellDiv.className = 'cuatro-cell';
+                cellDiv.textContent = cell.prompt;
+
+                cellDiv.addEventListener('click', () => {
+                    if (completed[index]) return;
+
+                    const answer = prompt(cell.prompt);
+                    if (answer && answer.toLowerCase() === cell.answer.toLowerCase()) {
+                        completed[index] = true;
+                        cellDiv.classList.add('completed');
+                        cellDiv.textContent = cell.answer;
+                        checkWin();
+                    }
+                });
+
+                grid.appendChild(cellDiv);
+            });
+
+            function checkWin() {
+                const lines = [
+                    [0,1,2,3], [4,5,6,7], [8,9,10,11], [12,13,14,15],
+                    [0,4,8,12], [1,5,9,13], [2,6,10,14], [3,7,11,15],
+                    [0,5,10,15], [3,6,9,12]
+                ];
+
+                for (let line of lines) {
+                    if (line.every(i => completed[i])) {
+                        const result = document.createElement('div');
+                        result.className = 'result correct';
+                        result.textContent = '✓ Поздравляем! Вы собрали 4 в ряд!';
+                        section.appendChild(result);
+                        return;
+                    }
+                }
+            }
+
+            section.appendChild(grid);
+            return section;
+        }
+
+        function createQuienSection(characters) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            section.innerHTML = '<h2 class="section-title">¿Quién es?</h2>';
+
+            const game = document.createElement('div');
+            game.className = 'quien-game';
+
+            const target = characters[Math.floor(Math.random() * characters.length)];
+            const questions = [
+                '¿Es alto/a?',
+                '¿Es bajo/a?',
+                '¿Es delgado/a?',
+                '¿Es gordo/a?',
+                '¿Es simpático/a?',
+                '¿Es serio/a?',
+                '¿Es guapo/a?',
+                '¿Es inteligente?'
+            ];
+
+            const info = document.createElement('div');
+            info.className = 'quien-question';
+            info.textContent = 'Угадай персонажа! Задавай вопросы.';
+
+            const options = document.createElement('div');
+            options.className = 'quien-options';
+
+            questions.forEach(q => {
+                const btn = document.createElement('button');
+                btn.className = 'quien-option';
+                btn.textContent = q;
+                btn.addEventListener('click', () => {
+                    const match = target.desc.includes(q.split(' ')[1].replace('¿', '').replace('?', ''));
+                    alert(match ? 'Sí' : 'No');
+                });
+                options.appendChild(btn);
+            });
+
+            const revealBtn = document.createElement('button');
+            revealBtn.className = 'quien-option';
+            revealBtn.textContent = 'Показать ответ';
+            revealBtn.style.background = '#27ae60';
+            revealBtn.addEventListener('click', () => {
+                const answer = document.createElement('div');
+                answer.className = 'quien-answer';
+                answer.textContent = target.answer;
+                game.appendChild(answer);
+            });
+
+            game.appendChild(info);
+            game.appendChild(options);
+            game.appendChild(revealBtn);
+            section.appendChild(game);
+
+            return section;
+        }
+
+        function updateNavigationButtons() {
+            const currentIndex = lessonKeys.indexOf(currentLesson);
+            document.getElementById('prevLesson').disabled = currentIndex === 0;
+            document.getElementById('nextLesson').disabled = currentIndex === lessonKeys.length - 1;
+        }
+
+        document.getElementById('prevLesson').addEventListener('click', () => {
+            const currentIndex = lessonKeys.indexOf(currentLesson);
+            if (currentIndex > 0) {
+                currentLesson = lessonKeys[currentIndex - 1];
+                document.getElementById('lessonSelect').value = currentLesson;
+                renderLesson();
+            }
+        });
+
+        document.getElementById('nextLesson').addEventListener('click', () => {
+            const currentIndex = lessonKeys.indexOf(currentLesson);
+            if (currentIndex < lessonKeys.length - 1) {
+                currentLesson = lessonKeys[currentIndex + 1];
+                document.getElementById('lessonSelect').value = currentLesson;
+                renderLesson();
+            }
+        });
+
+        initLessonSelector();
+        renderLesson();
+    </script>
+</body>
+</html>
